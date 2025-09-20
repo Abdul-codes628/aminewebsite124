@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Panel - Watch Videos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { background:#0d0d0d; color:#fff; font-family:sans-serif; text-align:center; padding:10px; }
+    h1 { color:#8b5cf6; text-shadow:0 0 10px #a855f7; }
+    video { width:100%; max-width:500px; margin:15px auto; display:block; border-radius:10px; box-shadow:0 0 15px #8b5cf6; }
+  </style>
+</head>
+<body>
+  <h1>🎬 Watch Uploaded Videos</h1>
+  <div id="gallery"></div>
+
+  <script>
+    const gallery = document.getElementById('gallery');
+
+    fetch("/api/list")
+      .then(res => res.json())
+      .then(videos => {
+        videos.forEach(url => {
+          const v = document.createElement('video');
+          v.src = url;
+          v.controls = true;
+          gallery.appendChild(v);
+        });
+      })
+      .catch(err => console.error(err));
+  </script>
+</body>
+</html>
